@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi novia? ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Fondo de Corazones */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        /* Tarjeta Principal */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            width: 300px; /* Ancho fijo para mejor control en móvil */
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        /* Contenedor de botones mejorado */
+        .buttons-container {
+            display: flex;
+            justify-content: space-evenly; /* Distribuye espacio igualitario */
+            align-items: center;
+            width: 100%;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #siBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            z-index: 999;
+            /* Se mantiene en el flujo normal hasta que se activa el JS */
+        }
+
+        /* Mensaje Final */
+        #successSection {
+            display: none;
+        }
+
+        .success-text {
+            color: #ff4d6d;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        #nextBtn {
+            background-color: #2ecc71;
+            color: white;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="card">
+        <div id="questionSection">
+            <h1>¿Quieres ser mi novia? ❤️</h1>
+            <div class="buttons-container">
+                <button id="siBtn" onclick="showSuccess()">¡SÍ!</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="successSection">
+            <div class="success-text">
+                <strong>¡Muchas gracias! ❤️</strong><br>
+                Te amo demasiado, eres la mejor.
+            </div>
+            <button id="nextBtn" onclick="goToNextPage()">Siguiente</button>
+        </div>
+    </div>
+
+    <script>
+        // Lluvia de corazones
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // Función para mover el botón NO
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // Calculamos límites para que no se salga de la pantalla del celular
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Cambiamos a fixed para que pueda saltar fuera de la tarjeta
+            btn.style.position = "fixed";
+            btn.style.left = randomX + "px";
+            btn.style.top = randomY + "px";
+        }
+
+        function showSuccess() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('successSection').style.display = 'block';
+            
+            // Lluvia intensa de corazones al ganar
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function goToNextPage() {
+            // Cambia esto por tu enlace real
+            window.location.href = "https://isidroo234.github.io/album4/?fbclid=PAVERFWAQYRatleHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAafyOgN7WoYfXRLojHd3xDKFPJ7qSoZRo6Q1k5u8GTdbf9l1ye-6_NPtLjanaQ_aem_IdbwkUYKpAYlDVwYy3oaXw";
+        }
+    </script>
+</body>
+</html>
